@@ -1,0 +1,1889 @@
+<!doctype html>
+<html lang="uz">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>34-IDUM — Rasmiy sayt</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .nav-link {
+      cursor: pointer;
+      transition: all .3s;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-link:hover {
+      background: #e6f0ff;
+      color: #2563eb;
+      transform: translateY(-2px);
+    }
+
+    .nav-link.active {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, .3);
+    }
+
+    a.nav-link {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    section {
+      display: none;
+      animation: fadeInUp .6s ease forwards;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(37, 99, 235, .95), rgba(29, 78, 216, .98)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, .1);
+      transition: all .4s cubic-bezier(.175, .885, .32, 1.275);
+      border: 1px solid rgba(229, 231, 235, .5);
+    }
+
+    .card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, .25);
+    }
+
+    .stat-card {
+      color: #fff;
+      border-radius: 20px;
+      padding: 30px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform .3s;
+    }
+
+    .stat-card:hover {
+      transform: scale(1.05);
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+      line-height: 1;
+    }
+
+    .floating-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 10px 30px rgba(37, 99, 235, .4);
+      z-index: 100;
+      cursor: pointer;
+      transition: all .3s;
+      border: 2px solid #fff;
+    }
+
+    .floating-btn:hover {
+      transform: scale(1.1) rotate(360deg);
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .7);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(5px);
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #fff;
+      padding: 30px;
+      border-radius: 24px;
+      max-width: 500px;
+      width: 90%;
+      max-height: 85vh;
+      overflow-y: auto;
+      animation: modalSlideIn .4s ease;
+    }
+
+    @keyframes modalSlideIn {
+      from {
+        transform: translateY(-50px);
+        opacity: 0
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1
+      }
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      cursor: pointer;
+      aspect-ratio: 16/9;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    /* ADMIN TABS */
+    .admin-tab {
+      color: #6b7280;
+      border-bottom: 3px solid transparent;
+      background: transparent;
+    }
+
+    .admin-tab:hover {
+      background: #f3f4f6;
+      color: #2563eb;
+    }
+
+    .admin-tab.active {
+      background: #fff;
+      color: #2563eb;
+      border-bottom-color: #2563eb;
+      font-weight: 600;
+    }
+
+    .action-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: all .2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-edit {
+      background: #dbeafe;
+      color: #2563eb;
+    }
+
+    .btn-edit:hover {
+      background: #bfdbfe;
+    }
+
+    .btn-delete {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .btn-delete:hover {
+      background: #fecaca;
+    }
+
+    .pagination-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: #f3f4f6;
+      color: #374151;
+      font-weight: 500;
+      transition: all .2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .pagination-btn:hover:not(.disabled):not(.active) {
+      background: #e5e7eb;
+    }
+
+    .pagination-btn.active {
+      background: #2563eb;
+      color: #fff;
+    }
+
+    .pagination-btn.disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
+    .activity-item {
+      padding: 14px;
+      background: #f9fafb;
+      border-left: 4px solid #2563eb;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 16px 24px;
+      border-radius: 12px;
+      color: #fff;
+      font-weight: 500;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .2);
+      z-index: 9999;
+      animation: slideInRight .3s ease;
+    }
+
+    @keyframes slideInRight {
+      from {
+        transform: translateX(400px)
+      }
+
+      to {
+        transform: translateX(0)
+      }
+    }
+
+    .toast-success {
+      background: #10b981;
+    }
+
+    .toast-error {
+      background: #ef4444;
+    }
+
+    .toast-info {
+      background: #3b82f6;
+    }
+
+    .class-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .class-bar-label {
+      width: 60px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .class-bar-track {
+      flex: 1;
+      height: 24px;
+      background: #f3f4f6;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .class-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #7c3aed);
+      border-radius: 12px;
+      transition: width .8s ease;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 8px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- HEADER -->
+  <header class="bg-white shadow-lg sticky top-0 z-40 border-b border-gray-200">
+    <div class="container mx-auto px-4 py-3">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="flex items-center space-x-4 mb-3 md:mb-0">
+          <div class="bg-gradient-to-br from-blue-500 to-blue-600 p-3 rounded-2xl shadow-lg">
+            <i class="fas fa-school text-white text-3xl"></i>
+          </div>
+          <div>
+            <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-700 to-blue-500 bg-clip-text text-transparent">
+              34-IDUM</h1>
+            <p class="text-sm text-gray-600 flex items-center gap-1"><i
+                class="fas fa-map-marker-alt text-blue-500 text-xs"></i>Andijon viloyati, Asaka shahri</p>
+          </div>
+        </div>
+        <nav class="flex flex-wrap justify-center gap-2">
+          <span class="nav-link active" data-section="home"><i class="fas fa-home"></i>Bosh sahifa</span>
+          <span class="nav-link" data-section="register"><i class="fas fa-user-plus"></i>Ro'yxatdan o'tish</span>
+          <span class="nav-link" data-section="about"><i class="fas fa-info-circle"></i>Maktab haqida</span>
+          <span class="nav-link" data-section="teachers"><i class="fas fa-chalkboard-teacher"></i>O'qituvchilar</span>
+          <span class="nav-link" data-section="stats"><i class="fas fa-chart-bar"></i>Statistika</span>
+          <span class="nav-link" data-section="news"><i class="fas fa-newspaper"></i>Yangiliklar</span>
+          <span class="nav-link" data-section="gallery"><i class="fas fa-images"></i>Galereya</span>
+          <span class="nav-link" data-section="gemini"><i class="fas fa-robot"></i>AI Assistant</span>
+        </nav>
+        <div class="mt-3 md:mt-0">
+          <button onclick="showAdminLogin()"
+            class="bg-gradient-to-r from-gray-100 to-gray-200 text-gray-700 px-5 py-2.5 rounded-xl text-sm font-medium hover:from-gray-200 hover:to-gray-300 transition shadow-md flex items-center gap-2">
+            <i class="fas fa-lock"></i>Admin
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero active text-white">
+    <div class="container mx-auto px-4 text-center relative z-10">
+      <h1 class="text-5xl md:text-7xl font-extrabold mb-6 drop-shadow-2xl leading-tight">34-IDUM Maktabiga<br>Xush
+        Kelibsiz!</h1>
+      <p class="text-xl md:text-2xl mb-10 max-w-3xl mx-auto opacity-90"><i
+          class="fas fa-quote-left mr-2 opacity-50"></i>Sifatli ta'lim — kelajakning ishonchli poydevori<i
+          class="fas fa-quote-right ml-2 opacity-50"></i></p>
+      <div class="flex flex-col sm:flex-row gap-5 justify-center">
+        <button onclick="scrollToSection('register')"
+          class="bg-yellow-400 text-blue-900 px-10 py-5 font-bold rounded-xl shadow-xl hover:bg-yellow-300 transition transform hover:-translate-y-2 text-lg flex items-center justify-center gap-3"><i
+            class="fas fa-user-graduate"></i>Ro'yxatdan o'tish</button>
+        <button onclick="scrollToSection('about')"
+          class="bg-white text-blue-700 px-10 py-5 font-bold rounded-xl shadow-xl hover:bg-gray-100 transition transform hover:-translate-y-2 text-lg flex items-center justify-center gap-3"><i
+            class="fas fa-info-circle"></i>Maktab haqida</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN -->
+  <main class="container mx-auto px-4 py-16 space-y-24">
+
+    <!-- REGISTER -->
+    <section id="register">
+      <div class="bg-white rounded-3xl shadow-2xl p-8 border-l-8 border-yellow-400">
+        <h2 class="text-4xl font-bold mb-8 text-center"><span
+            class="bg-gradient-to-r from-blue-700 to-blue-500 bg-clip-text text-transparent">📝 Ro'yxatdan o'tish</span>
+        </h2>
+        <div class="grid md:grid-cols-2 gap-10">
+          <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-8 rounded-2xl">
+            <h3 class="text-2xl font-bold mb-6 text-blue-800 flex items-center gap-3"><i
+                class="fas fa-star text-yellow-400"></i>Nima uchun 34-IDUM?</h3>
+            <ul class="space-y-4">
+              <li class="flex items-start gap-3"><i
+                  class="fas fa-check-circle text-green-500 text-xl mt-1"></i><span><strong>Zamonaviy ta'lim</strong> —
+                  Xalqaro standartlar asosida</span></li>
+              <li class="flex items-start gap-3"><i
+                  class="fas fa-check-circle text-green-500 text-xl mt-1"></i><span><strong>Tajribali ustozlar</strong>
+                  — 80+ malakali o'qituvchilar</span></li>
+              <li class="flex items-start gap-3"><i
+                  class="fas fa-check-circle text-green-500 text-xl mt-1"></i><span><strong>STEM
+                    laboratoriyalari</strong> — Amaliy mashg'ulotlar</span></li>
+              <li class="flex items-start gap-3"><i
+                  class="fas fa-check-circle text-green-500 text-xl mt-1"></i><span><strong>Sport va san'at</strong> —
+                  10+ to'garaklar</span></li>
+            </ul>
+            <div class="mt-8 p-5 bg-yellow-50 rounded-xl border border-yellow-200">
+              <p class="text-yellow-800 font-medium flex items-center gap-2"><i class="fas fa-info-circle"></i>2025-2026
+                o'quv yili uchun qabul davom etmoqda!</p>
+            </div>
+          </div>
+          <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-200">
+            <h3 class="text-2xl font-bold mb-6">Ro'yxatdan o'tish formasi</h3>
+            <div id="register-success"
+              class="hidden bg-green-100 text-green-700 p-4 rounded-lg mb-6 flex items-center gap-3">
+              <i class="fas fa-check-circle text-2xl"></i>
+              <span>ID raqamingiz: <span id="student-id" class="font-bold"></span></span>
+            </div>
+            <form id="register-form" class="space-y-5">
+              <div><label class="block text-gray-700 font-medium mb-2"><i class="fas fa-user text-blue-600 mr-2"></i>Ism
+                  Familiya</label>
+                <input type="text" id="ism" required
+                  class="w-full p-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 transition"
+                  placeholder="To'liq ismingiz">
+              </div>
+              <div><label class="block text-gray-700 font-medium mb-2"><i
+                    class="fas fa-calendar text-blue-600 mr-2"></i>Tug'ilgan sana</label>
+                <input type="date" id="tugilgan" required
+                  class="w-full p-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 transition">
+              </div>
+              <div><label class="block text-gray-700 font-medium mb-2"><i
+                    class="fas fa-graduation-cap text-blue-600 mr-2"></i>Sinf</label>
+                <select id="sinf" required
+                  class="w-full p-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 transition">
+                  <option value="">Sinfni tanlang</option>
+                  <option value="1">1-sinf</option>
+                  <option value="2">2-sinf</option>
+                  <option value="3">3-sinf</option>
+                  <option value="4">4-sinf</option>
+                  <option value="5">5-sinf</option>
+                  <option value="6">6-sinf</option>
+                  <option value="7">7-sinf</option>
+                  <option value="8">8-sinf</option>
+                  <option value="9">9-sinf</option>
+                  <option value="10">10-sinf</option>
+                  <option value="11">11-sinf</option>
+                </select>
+              </div>
+              <div><label class="block text-gray-700 font-medium mb-2"><i
+                    class="fas fa-phone text-blue-600 mr-2"></i>Telefon</label>
+                <input type="tel" id="tel" required
+                  class="w-full p-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 transition"
+                  placeholder="+998 00 000 00 00">
+              </div>
+              <div><label class="block text-gray-700 font-medium mb-2"><i
+                    class="fas fa-envelope text-blue-600 mr-2"></i>Email (ixtiyoriy)</label>
+                <input type="email" id="email"
+                  class="w-full p-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 transition"
+                  placeholder="your@email.com">
+              </div>
+              <div><label class="block text-gray-700 font-medium mb-2"><i
+                    class="fas fa-map-marker-alt text-blue-600 mr-2"></i>Manzil</label>
+                <input type="text" id="manzil" required
+                  class="w-full p-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 transition"
+                  placeholder="Yashash manzilingiz">
+              </div>
+              <div class="flex items-center gap-3"><input type="checkbox" id="qabul" required class="w-5 h-5"><label
+                  for="qabul" class="text-gray-600">Shartlar bilan tanishdim</label></div>
+              <button type="submit"
+                class="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white p-4 rounded-xl font-bold hover:from-blue-700 hover:to-blue-800 transition transform hover:-translate-y-1 shadow-lg text-lg flex items-center justify-center gap-3"><i
+                  class="fas fa-paper-plane"></i>Ro'yxatdan o'tish</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="bg-white rounded-3xl shadow-2xl p-8 border-l-8 border-blue-500">
+        <h2 class="text-4xl font-bold mb-8 text-center"><span
+            class="bg-gradient-to-r from-blue-700 to-blue-500 bg-clip-text text-transparent">🏫 Maktabimiz Haqida</span>
+        </h2>
+        <div class="grid lg:grid-cols-2 gap-12">
+          <div class="space-y-6">
+            <div class="relative rounded-2xl overflow-hidden shadow-2xl group">
+              <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1350&q=80"
+                alt="Maktab" class="w-full h-96 object-cover group-hover:scale-110 transition duration-700">
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-blue-900/70 to-transparent flex items-end p-6 text-white">
+                <div>
+                  <p class="text-2xl font-bold">2005-yildan beri</p>
+                  <p>Sifatli ta'lim markazi</p>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-blue-50 p-4 rounded-xl text-center"><i
+                  class="fas fa-building text-3xl text-blue-600 mb-2"></i>
+                <p class="font-bold">3 ta</p>
+                <p class="text-sm text-gray-600">O'quv binosi</p>
+              </div>
+              <div class="bg-blue-50 p-4 rounded-xl text-center"><i
+                  class="fas fa-flask text-3xl text-blue-600 mb-2"></i>
+                <p class="font-bold">5 ta</p>
+                <p class="text-sm text-gray-600">Laboratoriya</p>
+              </div>
+              <div class="bg-blue-50 p-4 rounded-xl text-center"><i class="fas fa-book text-3xl text-blue-600 mb-2"></i>
+                <p class="font-bold">20k+</p>
+                <p class="text-sm text-gray-600">Kitoblar</p>
+              </div>
+              <div class="bg-blue-50 p-4 rounded-xl text-center"><i
+                  class="fas fa-laptop text-3xl text-blue-600 mb-2"></i>
+                <p class="font-bold">150+</p>
+                <p class="text-sm text-gray-600">Kompyuterlar</p>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-8">
+            <p class="text-lg text-gray-700 leading-relaxed"><strong class="text-blue-700">34-IDUM</strong> — zamonaviy
+              ta'lim maskani bo'lib, 2005-yildan beri sifatli ta'lim berib kelmoqda.</p>
+            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-8 rounded-2xl">
+              <h3 class="text-2xl font-bold mb-6 flex items-center gap-3"><i
+                  class="fas fa-medal text-yellow-500"></i>Yutuqlarimiz</h3>
+              <ul class="space-y-4">
+                <li class="flex items-center gap-3 bg-white p-4 rounded-xl shadow-sm"><i
+                    class="fas fa-trophy text-yellow-500 text-2xl"></i>
+                  <div>
+                    <p class="font-bold">2024-yil</p>
+                    <p class="text-gray-600">Viloyat "Eng yaxshi maktab" 1-o'rin</p>
+                  </div>
+                </li>
+                <li class="flex items-center gap-3 bg-white p-4 rounded-xl shadow-sm"><i
+                    class="fas fa-medal text-yellow-500 text-2xl"></i>
+                  <div>
+                    <p class="font-bold">2023-2024</p>
+                    <p class="text-gray-600">45 nafar olimpiada g'olibi</p>
+                  </div>
+                </li>
+                <li class="flex items-center gap-3 bg-white p-4 rounded-xl shadow-sm"><i
+                    class="fas fa-globe text-blue-500 text-2xl"></i>
+                  <div>
+                    <p class="font-bold">Xalqaro hamkorlik</p>
+                    <p class="text-gray-600">Germaniya va Koreya maktablari</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEACHERS (public) -->
+    <section id="teachers">
+      <h2 class="text-4xl font-bold mb-12 text-center"><span
+          class="bg-gradient-to-r from-blue-700 to-blue-500 bg-clip-text text-transparent">👨‍🏫 O'qituvchilar
+          Jamoasi</span></h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="card group">
+          <div class="relative overflow-hidden h-72"><img
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80"
+              class="w-full h-full object-cover group-hover:scale-110 transition duration-500"></div>
+          <div class="p-6 text-center">
+            <h3 class="font-bold text-xl mb-1">Karimova Malika</h3>
+            <p class="text-blue-600 font-medium mb-2">Direktor</p>
+            <p class="text-gray-600 text-sm">Matematika</p>
+          </div>
+        </div>
+        <div class="card group">
+          <div class="relative overflow-hidden h-72"><img
+              src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&w=800&q=80"
+              class="w-full h-full object-cover group-hover:scale-110 transition duration-500"></div>
+          <div class="p-6 text-center">
+            <h3 class="font-bold text-xl mb-1">Rustamov Akmal</h3>
+            <p class="text-blue-600 font-medium mb-2">Ilmiy rahbar</p>
+            <p class="text-gray-600 text-sm">Fizika</p>
+          </div>
+        </div>
+        <div class="card group">
+          <div class="relative overflow-hidden h-72"><img
+              src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=800&q=80"
+              class="w-full h-full object-cover group-hover:scale-110 transition duration-500"></div>
+          <div class="p-6 text-center">
+            <h3 class="font-bold text-xl mb-1">Yusupova Dilnoza</h3>
+            <p class="text-blue-600 font-medium mb-2">Ingliz tili</p>
+            <p class="text-gray-600 text-sm">IELTS 8.0</p>
+          </div>
+        </div>
+        <div class="card group">
+          <div class="relative overflow-hidden h-72"><img
+              src="https://images.unsplash.com/photo-1535982330050-f1c2fb79ff78?auto=format&fit=crop&w=800&q=80"
+              class="w-full h-full object-cover group-hover:scale-110 transition duration-500"></div>
+          <div class="p-6 text-center">
+            <h3 class="font-bold text-xl mb-1">Tursunov Botir</h3>
+            <p class="text-blue-600 font-medium mb-2">Tarix</p>
+            <p class="text-gray-600 text-sm">Metodist</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section id="stats">
+      <h2 class="text-4xl font-bold mb-12 text-center"><span
+          class="bg-gradient-to-r from-blue-700 to-blue-500 bg-clip-text text-transparent">📊 Statistika</span></h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="stat-card" style="background:linear-gradient(135deg,#667eea,#764ba2)"><i
+            class="fas fa-users text-5xl mb-6 opacity-90"></i>
+          <div class="stat-number">1247</div>
+          <p class="text-lg">O'quvchilar</p>
+        </div>
+        <div class="stat-card" style="background:linear-gradient(135deg,#f093fb,#f5576c)"><i
+            class="fas fa-chalkboard-teacher text-5xl mb-6 opacity-90"></i>
+          <div class="stat-number">87</div>
+          <p class="text-lg">O'qituvchilar</p>
+        </div>
+        <div class="stat-card" style="background:linear-gradient(135deg,#4facfe,#00f2fe)"><i
+            class="fas fa-graduation-cap text-5xl mb-6 opacity-90"></i>
+          <div class="stat-number">98</div>
+          <p class="text-lg">Bitiruvchilar (%)</p>
+        </div>
+        <div class="stat-card" style="background:linear-gradient(135deg,#43e97b,#38f9d7)"><i
+            class="fas fa-trophy text-5xl mb-6 opacity-90"></i>
+          <div class="stat-number">156</div>
+          <p class="text-lg">Olimpiada g'oliblari</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWS (public) -->
+    <section id="news">
+      <h2 class="text-4xl font-bold mb-12 text-center"><span
+          class="bg-gradient-to-r from-blue-700 to-blue-500 bg-clip-text text-transparent">📢 Yangiliklar</span></h2>
+      <div class="grid md:grid-cols-3 gap-8" id="public-news-list">
+        <div class="card">
+          <div class="relative h-56 overflow-hidden"><img
+              src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=1350&q=80"
+              class="w-full h-full object-cover"></div>
+          <div class="p-8"><span
+              class="bg-blue-100 text-blue-800 text-xs font-semibold px-4 py-1.5 rounded-full">Olimpiada</span>
+            <h3 class="text-2xl font-bold mt-3 mb-3">🏆 Respublika Olimpiadasi</h3>
+            <p class="text-gray-600">O'quvchilarimiz 3 oltin va 5 kumush medalni qo'lga kiritdi.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="relative h-56 overflow-hidden"><img
+              src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1350&q=80"
+              class="w-full h-full object-cover"></div>
+          <div class="p-8"><span
+              class="bg-green-100 text-green-800 text-xs font-semibold px-4 py-1.5 rounded-full">Yangilik</span>
+            <h3 class="text-2xl font-bold mt-3 mb-3">🔬 Yangi STEM Laboratoriyasi</h3>
+            <p class="text-gray-600">Zamonaviy STEM laboratoriyasi ochildi.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="relative h-56 overflow-hidden"><img
+              src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1350&q=80"
+              class="w-full h-full object-cover"></div>
+          <div class="p-8"><span
+              class="bg-purple-100 text-purple-800 text-xs font-semibold px-4 py-1.5 rounded-full">Ta'lim</span>
+            <h3 class="text-2xl font-bold mt-3 mb-3">🎓 Raqamli maktab</h3>
+            <p class="text-gray-600">Har bir o'quvchiga planshet taqdim etildi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery">
+      <h2 class="text-4xl font-bold mb-12 text-center"><span
+          class="bg-gradient-to-r from-blue-700 to-blue-500 bg-clip-text text-transparent">📸 Galereya</span></h2>
+      <div class="gallery-grid">
+        <div class="gallery-item" onclick="openGallery(0)"><img
+            src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1350&q=80"></div>
+        <div class="gallery-item" onclick="openGallery(1)"><img
+            src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1350&q=80"></div>
+        <div class="gallery-item" onclick="openGallery(2)"><img
+            src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1350&q=80"></div>
+        <div class="gallery-item" onclick="openGallery(3)"><img
+            src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=1350&q=80"></div>
+        <div class="gallery-item" onclick="openGallery(4)"><img
+            src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1350&q=80"></div>
+        <div class="gallery-item" onclick="openGallery(5)"><img
+            src="https://images.unsplash.com/photo-1522666257812-173f53fe1d3e?auto=format&fit=crop&w=1350&q=80"></div>
+      </div>
+    </section>
+
+    <!-- GEMINI -->
+    <section id="gemini">
+      <div class="bg-gradient-to-br from-blue-900 to-indigo-900 rounded-3xl shadow-2xl p-8 text-white">
+        <div class="flex items-center gap-4 mb-8">
+          <div class="bg-white/20 p-4 rounded-2xl"><i class="fas fa-robot text-4xl"></i></div>
+          <div>
+            <h2 class="text-3xl font-bold">AI Assistant</h2>
+            <p class="text-blue-200">Sun'iy intellekt yordamchisi</p>
+          </div>
+        </div>
+        <div class="bg-white/10 rounded-2xl p-6">
+          <p>Assalomu alaykum! 34-IDUM maktabi haqida qanday ma'lumot kerak?</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ADMIN SECTION ============ -->
+    <section id="admin-section" class="hidden">
+      <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-blue-700 to-indigo-800 text-white p-6">
+          <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-4">
+              <div class="bg-white/20 p-3 rounded-2xl"><i class="fas fa-shield-alt text-3xl"></i></div>
+              <div>
+                <h2 class="text-2xl font-bold">Admin Panel</h2>
+                <p class="text-blue-200 text-sm">34-IDUM boshqaruv tizimi</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="bg-green-500/20 text-green-300 px-4 py-2 rounded-full text-sm flex items-center gap-2"><span
+                  class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>Online</span>
+              <button onclick="logoutAdmin()"
+                class="bg-red-500/20 text-red-200 px-5 py-2.5 rounded-xl hover:bg-red-500/30 transition flex items-center gap-2 font-medium"><i
+                  class="fas fa-sign-out-alt"></i>Chiqish</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LOGIN -->
+        <div id="admin-login" class="p-8">
+          <div class="max-w-md mx-auto">
+            <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-8 rounded-2xl mb-8 text-center">
+              <div
+                class="bg-gradient-to-br from-blue-600 to-indigo-700 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                <i class="fas fa-lock text-white text-3xl"></i></div>
+              <h3 class="text-2xl font-bold mb-2">Admin Kirish</h3>
+              <p class="text-gray-600">Faqat ruxsat etilgan adminlar</p>
+            </div>
+            <div class="space-y-5">
+              <div><label class="block text-gray-700 font-medium mb-2"><i
+                    class="fas fa-user text-blue-600 mr-2"></i>Login</label>
+                <input type="text" id="admin-username" value="admin"
+                  class="w-full p-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 transition">
+              </div>
+              <div><label class="block text-gray-700 font-medium mb-2"><i
+                    class="fas fa-key text-blue-600 mr-2"></i>Parol</label>
+                <div class="relative">
+                  <input type="password" id="admin-password" placeholder="Parolni kiriting"
+                    class="w-full p-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 transition pr-12">
+                  <button type="button" onclick="togglePassword()"
+                    class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500"><i id="password-eye"
+                      class="fas fa-eye"></i></button>
+                </div>
+              </div>
+              <button onclick="checkAdminPassword()"
+                class="w-full bg-gradient-to-r from-blue-600 to-indigo-700 text-white p-4 rounded-xl font-bold hover:from-blue-700 hover:to-indigo-800 transition transform hover:-translate-y-1 shadow-lg text-lg flex items-center justify-center gap-3"><i
+                  class="fas fa-sign-in-alt"></i>Kirish</button>
+              <p id="login-status" class="text-red-500 font-medium text-center"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div id="admin-dashboard" class="hidden">
+          <div class="border-b border-gray-200 bg-gray-50">
+            <div class="flex flex-wrap gap-1 px-4 pt-4">
+              <button onclick="showTab('dashboard')" id="tab-dashboard"
+                class="admin-tab active px-5 py-3 rounded-t-xl font-medium flex items-center gap-2 transition"><i
+                  class="fas fa-chart-pie"></i>Dashboard</button>
+              <button onclick="showTab('students')" id="tab-students"
+                class="admin-tab px-5 py-3 rounded-t-xl font-medium flex items-center gap-2 transition"><i
+                  class="fas fa-users"></i>O'quvchilar <span id="students-badge"
+                  class="bg-blue-600 text-white text-xs px-2 py-0.5 rounded-full">0</span></button>
+              <button onclick="showTab('news')" id="tab-news"
+                class="admin-tab px-5 py-3 rounded-t-xl font-medium flex items-center gap-2 transition"><i
+                  class="fas fa-newspaper"></i>Yangiliklar</button>
+              <button onclick="showTab('teachers')" id="tab-teachers"
+                class="admin-tab px-5 py-3 rounded-t-xl font-medium flex items-center gap-2 transition"><i
+                  class="fas fa-chalkboard-teacher"></i>O'qituvchilar</button>
+              <button onclick="showTab('activity')" id="tab-activity"
+                class="admin-tab px-5 py-3 rounded-t-xl font-medium flex items-center gap-2 transition"><i
+                  class="fas fa-history"></i>Faoliyat</button>
+              <button onclick="showTab('settings')" id="tab-settings"
+                class="admin-tab px-5 py-3 rounded-t-xl font-medium flex items-center gap-2 transition"><i
+                  class="fas fa-cog"></i>Sozlamalar</button>
+            </div>
+          </div>
+
+          <!-- DASHBOARD TAB -->
+          <div id="tab-content-dashboard" class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+              <div class="bg-gradient-to-br from-blue-500 to-blue-600 text-white p-6 rounded-2xl shadow-lg">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <p class="text-blue-100 text-sm">Jami o'quvchilar</p>
+                    <h3 id="dash-total-students" class="text-4xl font-bold mt-2">0</h3>
+                  </div>
+                  <div class="bg-white/20 p-3 rounded-xl"><i class="fas fa-users text-2xl"></i></div>
+                </div>
+              </div>
+              <div class="bg-gradient-to-br from-purple-500 to-pink-500 text-white p-6 rounded-2xl shadow-lg">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <p class="text-pink-100 text-sm">Bugun ro'yxatdan</p>
+                    <h3 id="dash-today-students" class="text-4xl font-bold mt-2">0</h3>
+                  </div>
+                  <div class="bg-white/20 p-3 rounded-xl"><i class="fas fa-calendar-day text-2xl"></i></div>
+                </div>
+              </div>
+              <div class="bg-gradient-to-br from-green-500 to-emerald-600 text-white p-6 rounded-2xl shadow-lg">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <p class="text-green-100 text-sm">O'qituvchilar</p>
+                    <h3 id="dash-total-teachers" class="text-4xl font-bold mt-2">0</h3>
+                  </div>
+                  <div class="bg-white/20 p-3 rounded-xl"><i class="fas fa-chalkboard-teacher text-2xl"></i></div>
+                </div>
+              </div>
+              <div class="bg-gradient-to-br from-orange-500 to-red-500 text-white p-6 rounded-2xl shadow-lg">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <p class="text-orange-100 text-sm">Yangiliklar</p>
+                    <h3 id="dash-total-news" class="text-4xl font-bold mt-2">0</h3>
+                  </div>
+                  <div class="bg-white/20 p-3 rounded-xl"><i class="fas fa-newspaper text-2xl"></i></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-6">
+              <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+                <h3 class="font-bold text-lg mb-6 flex items-center gap-2"><i
+                    class="fas fa-chart-bar text-blue-600"></i>Sinf bo'yicha taqsimot</h3>
+                <div id="class-distribution"></div>
+              </div>
+              <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+                <h3 class="font-bold text-lg mb-6 flex items-center gap-2"><i
+                    class="fas fa-clock text-green-600"></i>Oxirgi ro'yxatdan o'tganlar</h3>
+                <div id="recent-registrations"></div>
+              </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+              <button onclick="showTab('students'); openStudentModal()"
+                class="bg-blue-50 hover:bg-blue-100 border-2 border-blue-200 p-4 rounded-xl text-blue-700 font-medium transition flex flex-col items-center gap-2"><i
+                  class="fas fa-plus-circle text-2xl"></i>O'quvchi qo'shish</button>
+              <button onclick="exportToExcel()"
+                class="bg-green-50 hover:bg-green-100 border-2 border-green-200 p-4 rounded-xl text-green-700 font-medium transition flex flex-col items-center gap-2"><i
+                  class="fas fa-file-excel text-2xl"></i>Excel eksport</button>
+              <button onclick="backupData()"
+                class="bg-purple-50 hover:bg-purple-100 border-2 border-purple-200 p-4 rounded-xl text-purple-700 font-medium transition flex flex-col items-center gap-2"><i
+                  class="fas fa-download text-2xl"></i>Backup</button>
+              <button onclick="showTab('settings')"
+                class="bg-orange-50 hover:bg-orange-100 border-2 border-orange-200 p-4 rounded-xl text-orange-700 font-medium transition flex flex-col items-center gap-2"><i
+                  class="fas fa-cog text-2xl"></i>Sozlamalar</button>
+            </div>
+          </div>
+
+          <!-- STUDENTS TAB -->
+          <div id="tab-content-students" class="hidden p-6">
+            <div class="flex flex-col lg:flex-row gap-4 mb-6">
+              <div class="flex-1 relative">
+                <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                <input type="text" id="search-students" oninput="renderStudents()"
+                  placeholder="Ism, ID, telefon bo'yicha qidirish..."
+                  class="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 transition">
+              </div>
+              <select id="filter-class" onchange="renderStudents()"
+                class="px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 transition">
+                <option value="">Barcha sinflar</option>
+                <option value="1">1-sinf</option>
+                <option value="2">2-sinf</option>
+                <option value="3">3-sinf</option>
+                <option value="4">4-sinf</option>
+                <option value="5">5-sinf</option>
+                <option value="6">6-sinf</option>
+                <option value="7">7-sinf</option>
+                <option value="8">8-sinf</option>
+                <option value="9">9-sinf</option>
+                <option value="10">10-sinf</option>
+                <option value="11">11-sinf</option>
+              </select>
+              <button onclick="openStudentModal()"
+                class="bg-blue-600 text-white px-6 py-3 rounded-xl font-medium hover:bg-blue-700 transition flex items-center justify-center gap-2"><i
+                  class="fas fa-plus"></i>Qo'shish</button>
+              <button onclick="exportToExcel()"
+                class="bg-green-600 text-white px-6 py-3 rounded-xl font-medium hover:bg-green-700 transition flex items-center justify-center gap-2"><i
+                  class="fas fa-file-excel"></i>Excel</button>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-gray-200 shadow-lg">
+              <table class="w-full text-sm">
+                <thead class="bg-gradient-to-r from-blue-50 to-indigo-50">
+                  <tr>
+                    <th class="p-3 text-left font-bold">ID</th>
+                    <th class="p-3 text-left font-bold">Ism Familiya</th>
+                    <th class="p-3 text-left font-bold">Sinf</th>
+                    <th class="p-3 text-left font-bold">Telefon</th>
+                    <th class="p-3 text-left font-bold">Sana</th>
+                    <th class="p-3 text-left font-bold">Amallar</th>
+                  </tr>
+                </thead>
+                <tbody id="table-body" class="divide-y divide-gray-200"></tbody>
+              </table>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 mt-6">
+              <p class="text-gray-600">Jami: <span id="total-students" class="font-bold text-blue-700">0</span> ta
+                o'quvchi</p>
+              <div id="pagination" class="flex gap-2 flex-wrap"></div>
+              <button onclick="clearAllData()"
+                class="text-red-600 hover:text-red-800 transition flex items-center gap-2 font-medium"><i
+                  class="fas fa-trash"></i>Barchasini tozalash</button>
+            </div>
+          </div>
+
+          <!-- NEWS TAB -->
+          <div id="tab-content-news" class="hidden p-6">
+            <div class="flex justify-between items-center mb-6">
+              <h3 class="text-xl font-bold">Yangiliklar boshqaruvi</h3>
+              <button onclick="openNewsModal()"
+                class="bg-blue-600 text-white px-5 py-2.5 rounded-xl font-medium hover:bg-blue-700 transition flex items-center gap-2"><i
+                  class="fas fa-plus"></i>Yangilik qo'shish</button>
+            </div>
+            <div id="news-list" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          </div>
+
+          <!-- TEACHERS TAB -->
+          <div id="tab-content-teachers" class="hidden p-6">
+            <div class="flex justify-between items-center mb-6">
+              <h3 class="text-xl font-bold">O'qituvchilar boshqaruvi</h3>
+              <button onclick="openTeacherModal()"
+                class="bg-blue-600 text-white px-5 py-2.5 rounded-xl font-medium hover:bg-blue-700 transition flex items-center gap-2"><i
+                  class="fas fa-plus"></i>O'qituvchi qo'shish</button>
+            </div>
+            <div id="teachers-list" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          </div>
+
+          <!-- ACTIVITY TAB -->
+          <div id="tab-content-activity" class="hidden p-6">
+            <div class="flex justify-between items-center mb-6">
+              <h3 class="text-xl font-bold">Faoliyat tarixi</h3>
+              <button onclick="clearActivityLog()"
+                class="text-red-600 hover:text-red-800 transition flex items-center gap-2 font-medium"><i
+                  class="fas fa-trash"></i>Tozalash</button>
+            </div>
+            <div id="activity-log" class="space-y-3"></div>
+          </div>
+
+          <!-- SETTINGS TAB -->
+          <div id="tab-content-settings" class="hidden p-6">
+            <div class="grid lg:grid-cols-2 gap-6">
+              <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 flex items-center gap-2"><i
+                    class="fas fa-key text-blue-600"></i>Parolni o'zgartirish</h3>
+                <div class="space-y-4">
+                  <input type="password" id="old-password" placeholder="Eski parol"
+                    class="w-full p-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 transition">
+                  <input type="password" id="new-password" placeholder="Yangi parol (kamida 6 belgi)"
+                    class="w-full p-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 transition">
+                  <input type="password" id="confirm-password" placeholder="Yangi parolni tasdiqlang"
+                    class="w-full p-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 transition">
+                  <button onclick="changePassword()"
+                    class="w-full bg-blue-600 text-white py-3 rounded-xl font-medium hover:bg-blue-700 transition">Parolni
+                    yangilash</button>
+                  <p id="password-status" class="text-sm text-center"></p>
+                </div>
+              </div>
+              <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 flex items-center gap-2"><i
+                    class="fas fa-database text-green-600"></i>Ma'lumotlar zaxirasi</h3>
+                <div class="space-y-3">
+                  <button onclick="backupData()"
+                    class="w-full bg-green-600 text-white py-3 rounded-xl font-medium hover:bg-green-700 transition flex items-center justify-center gap-2"><i
+                      class="fas fa-download"></i>Backup yuklab olish (JSON)</button>
+                  <label
+                    class="w-full bg-blue-600 text-white py-3 rounded-xl font-medium hover:bg-blue-700 transition flex items-center justify-center gap-2 cursor-pointer"><i
+                      class="fas fa-upload"></i>Backup tiklash (JSON)<input type="file" accept=".json"
+                      onchange="restoreData(event)" class="hidden"></label>
+                  <button onclick="exportToExcel()"
+                    class="w-full bg-emerald-600 text-white py-3 rounded-xl font-medium hover:bg-emerald-700 transition flex items-center justify-center gap-2"><i
+                      class="fas fa-file-excel"></i>Excel (CSV) eksport</button>
+                </div>
+              </div>
+              <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm lg:col-span-2">
+                <h3 class="font-bold text-lg mb-4 flex items-center gap-2"><i
+                    class="fas fa-info-circle text-purple-600"></i>Tizim ma'lumotlari</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <div class="bg-gray-50 p-4 rounded-xl text-center">
+                    <p class="text-2xl font-bold text-blue-600" id="sys-students">0</p>
+                    <p class="text-sm text-gray-600">O'quvchilar</p>
+                  </div>
+                  <div class="bg-gray-50 p-4 rounded-xl text-center">
+                    <p class="text-2xl font-bold text-green-600" id="sys-teachers">0</p>
+                    <p class="text-sm text-gray-600">O'qituvchilar</p>
+                  </div>
+                  <div class="bg-gray-50 p-4 rounded-xl text-center">
+                    <p class="text-2xl font-bold text-orange-600" id="sys-news">0</p>
+                    <p class="text-sm text-gray-600">Yangiliklar</p>
+                  </div>
+                  <div class="bg-gray-50 p-4 rounded-xl text-center">
+                    <p class="text-2xl font-bold text-purple-600" id="sys-storage">0 KB</p>
+                    <p class="text-sm text-gray-600">Ma'lumot hajmi</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-gradient-to-br from-blue-900 to-indigo-900 text-white pt-16 pb-8 mt-16">
+    <div class="container mx-auto px-4">
+      <div class="border-t border-blue-800/50 pt-8 text-center text-blue-300 text-sm">
+        <p>© 2025 34-IDUM Maktabi. Barcha huquqlar himoyalangan.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="floating-btn" onclick="scrollToTop()"><i class="fas fa-arrow-up"></i></div>
+
+  <!-- STUDENT MODAL -->
+  <div id="student-modal" class="modal" onclick="closeStudentModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="text-2xl font-bold" id="student-modal-title">O'quvchi qo'shish</h3>
+        <button onclick="closeStudentModal()" class="text-gray-500 hover:text-gray-700"><i
+            class="fas fa-times text-2xl"></i></button>
+      </div>
+      <form id="student-form" class="space-y-4">
+        <input type="hidden" id="edit-student-id">
+        <div><label class="block text-gray-700 font-medium mb-2">Ism Familiya *</label><input type="text" id="edit-ism"
+            required class="w-full p-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 transition"></div>
+        <div><label class="block text-gray-700 font-medium mb-2">Tug'ilgan sana *</label><input type="date"
+            id="edit-tugilgan" required
+            class="w-full p-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 transition"></div>
+        <div><label class="block text-gray-700 font-medium mb-2">Sinf *</label>
+          <select id="edit-sinf" required
+            class="w-full p-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 transition">
+            <option value="">Sinfni tanlang</option>
+            <option value="1">1-sinf</option>
+            <option value="2">2-sinf</option>
+            <option value="3">3-sinf</option>
+            <option value="4">4-sinf</option>
+            <option value="5">5-sinf</option>
+            <option value="6">6-sinf</option>
+            <option value="7">7-sinf</option>
+            <option value="8">8-sinf</option>
+            <option value="9">9-sinf</option>
+            <option value="10">10-sinf</option>
+            <option value="11">11-sinf</option>
+          </select>
+        </div>
+        <div><label class="block text-gray-700 font-medium mb-2">Telefon *</label><input type="tel" id="edit-tel"
+            required class="w-full p-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 transition"></div>
+        <div><label class="block text-gray-700 font-medium mb-2">Email</label><input type="email" id="edit-email"
+            class="w-full p-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 transition"></div>
+        <div><label class="block text-gray-700 font-medium mb-2">Manzil *</label><input type="text" id="edit-manzil"
+            required class="w-full p-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 transition"></div>
+        <div class="flex gap-3 pt-4">
+          <button type="submit"
+            class="flex-1 bg-blue-600 text-white py-3 rounded-xl font-bold hover:bg-blue-700 transition"><i
+              class="fas fa-save mr-2"></i>Saqlash</button>
+          <button type="button" onclick="closeStudentModal()"
+            class="flex-1 bg-gray-200 text-gray-700 py-3 rounded-xl font-bold hover:bg-gray-300 transition">Bekor
+            qilish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- NEWS MODAL -->
+  <div id="news-modal" class="modal" onclick="closeNewsModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="text-2xl font-bold" id="news-modal-title">Yangilik qo'shish</h3>
+        <button onclick="closeNewsModal()" class="text-gray-500 hover:text-gray-700"><i
+            class="fas fa-times text-2xl"></i></button>
+      </div>
+      <form id="news-form" class="space-y-4">
+        <input type="hidden" id="edit-news-id">
+        <div><label class="block text-gray-700 font-medium mb-2">Sarlavha *</label><input type="text" id="news-title"
+            required class="w-full p-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 transition"></div>
+        <div><label class="block text-gray-700 font-medium mb-2">Matn *</label><textarea id="news-text" rows="4"
+            required class="w-full p-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 transition"></textarea>
+        </div>
+        <div><label class="block text-gray-700 font-medium mb-2">Kategoriya</label><input type="text" id="news-category"
+            class="w-full p-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 transition"></div>
+        <div class="flex gap-3 pt-4">
+          <button type="submit"
+            class="flex-1 bg-blue-600 text-white py-3 rounded-xl font-bold hover:bg-blue-700 transition"><i
+              class="fas fa-save mr-2"></i>Saqlash</button>
+          <button type="button" onclick="closeNewsModal()"
+            class="flex-1 bg-gray-200 text-gray-700 py-3 rounded-xl font-bold hover:bg-gray-300 transition">Bekor
+            qilish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TEACHER MODAL -->
+  <div id="teacher-modal" class="modal" onclick="closeTeacherModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="text-2xl font-bold" id="teacher-modal-title">O'qituvchi qo'shish</h3>
+        <button onclick="closeTeacherModal()" class="text-gray-500 hover:text-gray-700"><i
+            class="fas fa-times text-2xl"></i></button>
+      </div>
+      <form id="teacher-form" class="space-y-4">
+        <input type="hidden" id="edit-teacher-id">
+        <div><label class="block text-gray-700 font-medium mb-2">F.I.Sh *</label><input type="text" id="teacher-name"
+            required class="w-full p-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 transition"></div>
+        <div><label class="block text-gray-700 font-medium mb-2">Fan *</label><input type="text" id="teacher-subject"
+            required class="w-full p-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 transition"></div>
+        <div><label class="block text-gray-700 font-medium mb-2">Lavozim</label><input type="text" id="teacher-position"
+            class="w-full p-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 transition"></div>
+        <div><label class="block text-gray-700 font-medium mb-2">Tajriba (yil)</label><input type="number"
+            id="teacher-experience" min="0"
+            class="w-full p-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 transition"></div>
+        <div class="flex gap-3 pt-4">
+          <button type="submit"
+            class="flex-1 bg-blue-600 text-white py-3 rounded-xl font-bold hover:bg-blue-700 transition"><i
+              class="fas fa-save mr-2"></i>Saqlash</button>
+          <button type="button" onclick="closeTeacherModal()"
+            class="flex-1 bg-gray-200 text-gray-700 py-3 rounded-xl font-bold hover:bg-gray-300 transition">Bekor
+            qilish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- GALLERY MODAL -->
+  <div id="gallery-modal" class="modal" onclick="closeGallery()">
+    <div class="modal-content max-w-4xl" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-2xl font-bold">Galereya</h3>
+        <button onclick="closeGallery()" class="text-gray-500 hover:text-gray-700"><i
+            class="fas fa-times text-2xl"></i></button>
+      </div>
+      <img id="gallery-image" src="" class="w-full h-auto rounded-lg">
+    </div>
+  </div>
+
+  <script>
+    /* ============================================
+       GLOBAL STATE
+    ============================================ */
+    const DEFAULT_PASSWORD = "34_idum_2025";
+    let currentPage = 1;
+    const PAGE_SIZE = 8;
+
+    const galleryImages = [
+      'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1350&q=80',
+      'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1350&q=80',
+      'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1350&q=80',
+      'https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=1350&q=80',
+      'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1350&q=80',
+      'https://images.unsplash.com/photo-1522666257812-173f53fe1d3e?auto=format&fit=crop&w=1350&q=80'
+    ];
+
+    /* ============================================
+       STORAGE HELPERS
+    ============================================ */
+    function getStudents() { return JSON.parse(localStorage.getItem("students") || "[]"); }
+    function saveStudents(s) { localStorage.setItem("students", JSON.stringify(s)); }
+    function getNews() { return JSON.parse(localStorage.getItem("news") || "[]"); }
+    function saveNews(n) { localStorage.setItem("news", JSON.stringify(n)); }
+    function getTeachers() { return JSON.parse(localStorage.getItem("teachers") || "[]"); }
+    function saveTeachers(t) { localStorage.setItem("teachers", JSON.stringify(t)); }
+    function getActivity() { return JSON.parse(localStorage.getItem("activity") || "[]"); }
+    function saveActivity(a) { localStorage.setItem("activity", JSON.stringify(a.slice(0, 100))); }
+    function getPassword() { return localStorage.getItem("adminPassword") || DEFAULT_PASSWORD; }
+
+    function logActivity(action, details) {
+      const log = getActivity();
+      log.unshift({ time: new Date().toLocaleString('uz-UZ'), action, details });
+      saveActivity(log);
+    }
+
+    function toast(message, type = 'info') {
+      const t = document.createElement('div');
+      t.className = `toast toast-${type}`;
+      t.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'} mr-2"></i>${message}`;
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 3000);
+    }
+
+    /* ============================================
+       NAVIGATION
+    ============================================ */
+    document.querySelectorAll('.nav-link').forEach(el => {
+      el.addEventListener('click', () => {
+        document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+        el.classList.add('active');
+        const target = el.getAttribute('data-section');
+        if (target) {
+          document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+          document.getElementById(target).classList.add('active');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    });
+
+    function scrollToSection(id) {
+      document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+      const nav = document.querySelector(`[data-section="${id}"]`);
+      if (nav) nav.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+    window.addEventListener('scroll', () => {
+      document.querySelector('.floating-btn').style.display = window.scrollY > 300 ? 'flex' : 'none';
+    });
+
+    /* ============================================
+       ADMIN LOGIN
+    ============================================ */
+    function showAdminLogin() {
+      document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+      const admin = document.getElementById('admin-section');
+      admin.classList.remove('hidden');
+      admin.classList.add('active');
+      document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+
+      if (localStorage.getItem("adminAccess") === "true") {
+        document.getElementById('admin-login').classList.add('hidden');
+        document.getElementById('admin-dashboard').classList.remove('hidden');
+        loadAllAdminData();
+      } else {
+        document.getElementById('admin-login').classList.remove('hidden');
+        document.getElementById('admin-dashboard').classList.add('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function togglePassword() {
+      const input = document.getElementById('admin-password');
+      const eye = document.getElementById('password-eye');
+      if (input.type === 'password') { input.type = 'text'; eye.className = 'fas fa-eye-slash'; }
+      else { input.type = 'password'; eye.className = 'fas fa-eye'; }
+    }
+
+    function checkAdminPassword() {
+      const user = document.getElementById('admin-username').value.trim();
+      const pass = document.getElementById('admin-password').value.trim();
+      const status = document.getElementById('login-status');
+
+      if (user === "admin" && pass === getPassword()) {
+        localStorage.setItem("adminAccess", "true");
+        document.getElementById('admin-login').classList.add('hidden');
+        document.getElementById('admin-dashboard').classList.remove('hidden');
+        status.textContent = "";
+        logActivity("Kirish", "Admin tizimga kirdi");
+        loadAllAdminData();
+        toast("Xush kelibsiz, Admin!", "success");
+      } else {
+        status.textContent = "❌ Login yoki parol noto'g'ri!";
+        document.getElementById('admin-password').value = '';
+        document.getElementById('admin-password').classList.add('border-red-500');
+        setTimeout(() => document.getElementById('admin-password').classList.remove('border-red-500'), 2000);
+      }
+    }
+
+    function logoutAdmin() {
+      localStorage.removeItem("adminAccess");
+      document.getElementById('admin-login').classList.remove('hidden');
+      document.getElementById('admin-dashboard').classList.add('hidden');
+      document.getElementById('admin-password').value = '';
+      toast("Tizimdan chiqdingiz", "info");
+    }
+
+    /* ============================================
+       TABS
+    ============================================ */
+    function showTab(name) {
+      ['dashboard', 'students', 'news', 'teachers', 'activity', 'settings'].forEach(t => {
+        document.getElementById(`tab-content-${t}`).classList.add('hidden');
+        document.getElementById(`tab-${t}`).classList.remove('active');
+      });
+      document.getElementById(`tab-content-${name}`).classList.remove('hidden');
+      document.getElementById(`tab-${name}`).classList.add('active');
+      if (name === 'dashboard') renderDashboard();
+      if (name === 'students') renderStudents();
+      if (name === 'news') renderAdminNews();
+      if (name === 'teachers') renderAdminTeachers();
+      if (name === 'activity') renderActivity();
+      if (name === 'settings') renderSettings();
+    }
+
+    function loadAllAdminData() {
+      renderDashboard();
+      renderStudents();
+      updateBadges();
+    }
+
+    function updateBadges() {
+      document.getElementById('students-badge').textContent = getStudents().length;
+    }
+
+    /* ============================================
+       DASHBOARD
+    ============================================ */
+    function renderDashboard() {
+      const students = getStudents();
+      const teachers = getTeachers();
+      const news = getNews();
+      const today = new Date().toLocaleDateString('uz-UZ');
+
+      document.getElementById('dash-total-students').textContent = students.length;
+      document.getElementById('dash-total-teachers').textContent = teachers.length;
+      document.getElementById('dash-total-news').textContent = news.length;
+      document.getElementById('dash-today-students').textContent = students.filter(s => s.sana === today).length;
+
+      // Class distribution
+      const dist = {};
+      for (let i = 1; i <= 11; i++) dist[i] = 0;
+      students.forEach(s => { if (dist[s.sinf] !== undefined) dist[s.sinf]++; });
+      const max = Math.max(...Object.values(dist), 1);
+      const distEl = document.getElementById('class-distribution');
+      distEl.innerHTML = Object.entries(dist).map(([cls, count]) => `
+      <div class="class-bar">
+        <span class="class-bar-label">${cls}-sinf</span>
+        <div class="class-bar-track">
+          <div class="class-bar-fill" style="width:${Math.max((count / max) * 100, count > 0 ? 15 : 0)}%">${count > 0 ? count : ''}</div>
+        </div>
+      </div>
+    `).join('');
+
+      // Recent registrations
+      const recent = students.slice(-5).reverse();
+      const recentEl = document.getElementById('recent-registrations');
+      recentEl.innerHTML = recent.length === 0
+        ? '<p class="text-gray-500 text-center py-8">Ma\'lumot yo\'q</p>'
+        : recent.map(s => `
+        <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+          <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold">${(s.ism || '?')[0]}</div>
+          <div class="flex-1">
+            <p class="font-medium">${s.ism || 'N/A'}</p>
+            <p class="text-xs text-gray-500">${s.sinf}-sinf • ${s.sana}</p>
+          </div>
+        </div>
+      `).join('');
+
+      updateBadges();
+    }
+
+    /* ============================================
+       STUDENTS CRUD
+    ============================================ */
+    function renderStudents() {
+      const search = (document.getElementById('search-students')?.value || '').toLowerCase();
+      const filterClass = document.getElementById('filter-class')?.value || '';
+      let students = getStudents();
+
+      if (search) {
+        students = students.filter(s =>
+          (s.ism || '').toLowerCase().includes(search) ||
+          (s.id || '').toLowerCase().includes(search) ||
+          (s.tel || '').toLowerCase().includes(search)
+        );
+      }
+      if (filterClass) students = students.filter(s => String(s.sinf) === filterClass);
+
+      const total = students.length;
+      const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const pageData = students.slice(start, start + PAGE_SIZE).reverse();
+
+      const tbody = document.getElementById('table-body');
+      if (pageData.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-gray-500"><i class="fas fa-inbox text-5xl mb-4 opacity-30"></i><p>Ma'lumot yo'q</p></td></tr>`;
+      } else {
+        tbody.innerHTML = pageData.map(s => `
+        <tr class="hover:bg-blue-50 transition">
+          <td class="p-3 font-mono text-xs font-bold text-blue-600">${s.id || 'N/A'}</td>
+          <td class="p-3 font-medium">${s.ism || 'N/A'}</td>
+          <td class="p-3"><span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full font-semibold">${s.sinf}-sinf</span></td>
+          <td class="p-3">${s.tel || 'N/A'}</td>
+          <td class="p-3 text-xs text-gray-500">${s.sana || 'N/A'}</td>
+          <td class="p-3">
+            <div class="flex gap-1">
+              <button onclick="openStudentModal('${s.id}')" class="action-btn btn-edit" title="Tahrirlash"><i class="fas fa-edit"></i></button>
+              <button onclick="deleteStudent('${s.id}')" class="action-btn btn-delete" title="O'chirish"><i class="fas fa-trash"></i></button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+      }
+
+      document.getElementById('total-students').textContent = total;
+
+      const pag = document.getElementById('pagination');
+      pag.innerHTML = '';
+      if (totalPages > 1) {
+        const prev = document.createElement('button');
+        prev.className = `pagination-btn ${currentPage === 1 ? 'disabled' : ''}`;
+        prev.innerHTML = '<i class="fas fa-chevron-left"></i>';
+        prev.onclick = () => { if (currentPage > 1) { currentPage--; renderStudents(); } };
+        pag.appendChild(prev);
+
+        for (let i = 1; i <= totalPages; i++) {
+          if (i === 1 || i === totalPages || Math.abs(i - currentPage) <= 1) {
+            const btn = document.createElement('button');
+            btn.className = `pagination-btn ${i === currentPage ? 'active' : ''}`;
+            btn.textContent = i;
+            btn.onclick = () => { currentPage = i; renderStudents(); };
+            pag.appendChild(btn);
+          } else if (Math.abs(i - currentPage) === 2) {
+            const dots = document.createElement('span');
+            dots.textContent = '...';
+            dots.className = 'px-2 py-2';
+            pag.appendChild(dots);
+          }
+        }
+
+        const next = document.createElement('button');
+        next.className = `pagination-btn ${currentPage === totalPages ? 'disabled' : ''}`;
+        next.innerHTML = '<i class="fas fa-chevron-right"></i>';
+        next.onclick = () => { if (currentPage < totalPages) { currentPage++; renderStudents(); } };
+        pag.appendChild(next);
+      }
+
+      updateBadges();
+    }
+
+    function openStudentModal(id = null) {
+      const modal = document.getElementById('student-modal');
+      const form = document.getElementById('student-form');
+      form.reset();
+
+      if (id) {
+        const s = getStudents().find(x => x.id === id);
+        if (!s) return;
+        document.getElementById('student-modal-title').textContent = 'O\'quvchini tahrirlash';
+        document.getElementById('edit-student-id').value = s.id;
+        document.getElementById('edit-ism').value = s.ism || '';
+        document.getElementById('edit-tugilgan').value = s.tugilgan || '';
+        document.getElementById('edit-sinf').value = s.sinf || '';
+        document.getElementById('edit-tel').value = s.tel || '';
+        document.getElementById('edit-email').value = s.email || '';
+        document.getElementById('edit-manzil').value = s.manzil || '';
+      } else {
+        document.getElementById('student-modal-title').textContent = 'O\'quvchi qo\'shish';
+        document.getElementById('edit-student-id').value = '';
+      }
+      modal.classList.add('active');
+    }
+    function closeStudentModal() { document.getElementById('student-modal').classList.remove('active'); }
+
+    document.getElementById('student-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-student-id').value;
+      const data = {
+        ism: document.getElementById('edit-ism').value,
+        tugilgan: document.getElementById('edit-tugilgan').value,
+        sinf: document.getElementById('edit-sinf').value,
+        tel: document.getElementById('edit-tel').value,
+        email: document.getElementById('edit-email').value || '-',
+        manzil: document.getElementById('edit-manzil').value
+      };
+
+      let students = getStudents();
+      if (id) {
+        const idx = students.findIndex(s => s.id === id);
+        if (idx >= 0) students[idx] = { ...students[idx], ...data };
+        logActivity("Tahrirlash", `O'quvchi: ${data.ism}`);
+        toast("Muvaffaqiyatli tahrirlandi", "success");
+      } else {
+        data.id = 'ID' + Math.random().toString(36).substr(2, 8).toUpperCase();
+        data.sana = new Date().toLocaleDateString('uz-UZ');
+        students.push(data);
+        logActivity("Qo'shish", `Yangi o'quvchi: ${data.ism}`);
+        toast("Yangi o'quvchi qo'shildi", "success");
+      }
+      saveStudents(students);
+      closeStudentModal();
+      renderStudents();
+      renderDashboard();
+    });
+
+    function deleteStudent(id) {
+      if (!confirm("Bu o'quvchini o'chirishni tasdiqlaysizmi?")) return;
+      const students = getStudents();
+      const s = students.find(x => x.id === id);
+      saveStudents(students.filter(x => x.id !== id));
+      logActivity("O'chirish", `O'quvchi: ${s ? s.ism : id}`);
+      toast("O'chirildi", "success");
+      renderStudents();
+      renderDashboard();
+    }
+
+    function clearAllData() {
+      if (!confirm("BARCHA o'quvchilarni o'chirishni tasdiqlaysizmi? Bu amalni qaytarib bo'lmaydi!")) return;
+      localStorage.removeItem("students");
+      logActivity("Tozalash", "Barcha o'quvchilar o'chirildi");
+      toast("Barcha ma'lumotlar o'chirildi", "success");
+      renderStudents();
+      renderDashboard();
+    }
+
+    /* ============================================
+       NEWS CRUD
+    ============================================ */
+    function renderAdminNews() {
+      const news = getNews();
+      const list = document.getElementById('news-list');
+      if (news.length === 0) {
+        list.innerHTML = '<p class="col-span-full text-center text-gray-500 py-8">Yangiliklar yo\'q</p>';
+        return;
+      }
+      list.innerHTML = news.map(n => `
+      <div class="bg-white border border-gray-200 rounded-xl p-4 shadow-sm">
+        <div class="flex justify-between items-start mb-2">
+          <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full font-semibold">${n.category || 'Umumiy'}</span>
+          <div class="flex gap-1">
+            <button onclick="openNewsModal('${n.id}')" class="action-btn btn-edit"><i class="fas fa-edit"></i></button>
+            <button onclick="deleteNews('${n.id}')" class="action-btn btn-delete"><i class="fas fa-trash"></i></button>
+          </div>
+        </div>
+        <h4 class="font-bold mb-1">${n.title}</h4>
+        <p class="text-sm text-gray-600 line-clamp-2">${n.text}</p>
+        <p class="text-xs text-gray-400 mt-2"><i class="far fa-calendar mr-1"></i>${n.date}</p>
+      </div>
+    `).join('');
+    }
+
+    function openNewsModal(id = null) {
+      const form = document.getElementById('news-form');
+      form.reset();
+      if (id) {
+        const n = getNews().find(x => x.id === id);
+        if (!n) return;
+        document.getElementById('news-modal-title').textContent = 'Yangilikni tahrirlash';
+        document.getElementById('edit-news-id').value = n.id;
+        document.getElementById('news-title').value = n.title;
+        document.getElementById('news-text').value = n.text;
+        document.getElementById('news-category').value = n.category || '';
+      } else {
+        document.getElementById('news-modal-title').textContent = 'Yangilik qo\'shish';
+        document.getElementById('edit-news-id').value = '';
+      }
+      document.getElementById('news-modal').classList.add('active');
+    }
+    function closeNewsModal() { document.getElementById('news-modal').classList.remove('active'); }
+
+    document.getElementById('news-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-news-id').value;
+      const data = {
+        title: document.getElementById('news-title').value,
+        text: document.getElementById('news-text').value,
+        category: document.getElementById('news-category').value || 'Umumiy'
+      };
+      let news = getNews();
+      if (id) {
+        const idx = news.findIndex(n => n.id === id);
+        if (idx >= 0) news[idx] = { ...news[idx], ...data };
+        logActivity("Yangilik tahrirlandi", data.title);
+      } else {
+        data.id = 'N' + Date.now();
+        data.date = new Date().toLocaleDateString('uz-UZ');
+        news.unshift(data);
+        logActivity("Yangilik qo'shildi", data.title);
+      }
+      saveNews(news);
+      closeNewsModal();
+      renderAdminNews();
+      renderDashboard();
+      toast("Saqlandi", "success");
+    });
+
+    function deleteNews(id) {
+      if (!confirm("Yangilikni o'chirishni tasdiqlaysizmi?")) return;
+      const news = getNews();
+      const n = news.find(x => x.id === id);
+      saveNews(news.filter(x => x.id !== id));
+      logActivity("Yangilik o'chirildi", n ? n.title : id);
+      renderAdminNews();
+      renderDashboard();
+      toast("O'chirildi", "success");
+    }
+
+    /* ============================================
+       TEACHERS CRUD
+    ============================================ */
+    function renderAdminTeachers() {
+      const teachers = getTeachers();
+      const list = document.getElementById('teachers-list');
+      if (teachers.length === 0) {
+        list.innerHTML = '<p class="col-span-full text-center text-gray-500 py-8">O\'qituvchilar yo\'q</p>';
+        return;
+      }
+      list.innerHTML = teachers.map(t => `
+      <div class="bg-white border border-gray-200 rounded-xl p-4 shadow-sm">
+        <div class="flex justify-between items-start mb-2">
+          <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center text-white font-bold text-lg">${(t.name || '?')[0]}</div>
+          <div class="flex gap-1">
+            <button onclick="openTeacherModal('${t.id}')" class="action-btn btn-edit"><i class="fas fa-edit"></i></button>
+            <button onclick="deleteTeacher('${t.id}')" class="action-btn btn-delete"><i class="fas fa-trash"></i></button>
+          </div>
+        </div>
+        <h4 class="font-bold">${t.name}</h4>
+        <p class="text-sm text-blue-600">${t.subject}</p>
+        <p class="text-xs text-gray-500 mt-1">${t.position || 'O\'qituvchi'} • ${t.experience || 0} yil</p>
+      </div>
+    `).join('');
+    }
+
+    function openTeacherModal(id = null) {
+      const form = document.getElementById('teacher-form');
+      form.reset();
+      if (id) {
+        const t = getTeachers().find(x => x.id === id);
+        if (!t) return;
+        document.getElementById('teacher-modal-title').textContent = 'O\'qituvchini tahrirlash';
+        document.getElementById('edit-teacher-id').value = t.id;
+        document.getElementById('teacher-name').value = t.name;
+        document.getElementById('teacher-subject').value = t.subject;
+        document.getElementById('teacher-position').value = t.position || '';
+        document.getElementById('teacher-experience').value = t.experience || '';
+      } else {
+        document.getElementById('teacher-modal-title').textContent = 'O\'qituvchi qo\'shish';
+        document.getElementById('edit-teacher-id').value = '';
+      }
+      document.getElementById('teacher-modal').classList.add('active');
+    }
+    function closeTeacherModal() { document.getElementById('teacher-modal').classList.remove('active'); }
+
+    document.getElementById('teacher-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-teacher-id').value;
+      const data = {
+        name: document.getElementById('teacher-name').value,
+        subject: document.getElementById('teacher-subject').value,
+        position: document.getElementById('teacher-position').value,
+        experience: document.getElementById('teacher-experience').value
+      };
+      let teachers = getTeachers();
+      if (id) {
+        const idx = teachers.findIndex(t => t.id === id);
+        if (idx >= 0) teachers[idx] = { ...teachers[idx], ...data };
+        logActivity("O'qituvchi tahrirlandi", data.name);
+      } else {
+        data.id = 'T' + Date.now();
+        teachers.push(data);
+        logActivity("O'qituvchi qo'shildi", data.name);
+      }
+      saveTeachers(teachers);
+      closeTeacherModal();
+      renderAdminTeachers();
+      renderDashboard();
+      toast("Saqlandi", "success");
+    });
+
+    function deleteTeacher(id) {
+      if (!confirm("O'qituvchini o'chirishni tasdiqlaysizmi?")) return;
+      const teachers = getTeachers();
+      const t = teachers.find(x => x.id === id);
+      saveTeachers(teachers.filter(x => x.id !== id));
+      logActivity("O'qituvchi o'chirildi", t ? t.name : id);
+      renderAdminTeachers();
+      renderDashboard();
+      toast("O'chirildi", "success");
+    }
+
+    /* ============================================
+       ACTIVITY LOG
+    ============================================ */
+    function renderActivity() {
+      const log = getActivity();
+      const el = document.getElementById('activity-log');
+      if (log.length === 0) {
+        el.innerHTML = '<p class="text-center text-gray-500 py-8">Faoliyat tarixi bo\'sh</p>';
+        return;
+      }
+      el.innerHTML = log.map(a => `
+      <div class="activity-item">
+        <div class="flex justify-between items-start">
+          <div><strong class="text-blue-700">${a.action}</strong><p class="text-gray-600 text-sm">${a.details}</p></div>
+          <span class="text-xs text-gray-400">${a.time}</span>
+        </div>
+      </div>
+    `).join('');
+    }
+
+    function clearActivityLog() {
+      if (!confirm("Faoliyat tarixini tozalashni tasdiqlaysizmi?")) return;
+      localStorage.removeItem("activity");
+      renderActivity();
+      toast("Tozalandi", "success");
+    }
+
+    /* ============================================
+       SETTINGS
+    ============================================ */
+    function renderSettings() {
+      const students = getStudents();
+      const teachers = getTeachers();
+      const news = getNews();
+      document.getElementById('sys-students').textContent = students.length;
+      document.getElementById('sys-teachers').textContent = teachers.length;
+      document.getElementById('sys-news').textContent = news.length;
+      const size = (new Blob([JSON.stringify(localStorage)]).size / 1024).toFixed(1);
+      document.getElementById('sys-storage').textContent = size + ' KB';
+    }
+
+    function changePassword() {
+      const oldP = document.getElementById('old-password').value;
+      const newP = document.getElementById('new-password').value;
+      const confP = document.getElementById('confirm-password').value;
+      const status = document.getElementById('password-status');
+
+      if (oldP !== getPassword()) { status.textContent = "❌ Eski parol noto'g'ri!"; status.className = "text-sm text-center text-red-500"; return; }
+      if (newP.length < 6) { status.textContent = "❌ Yangi parol kamida 6 belgi!"; status.className = "text-sm text-center text-red-500"; return; }
+      if (newP !== confP) { status.textContent = "❌ Parollar mos emas!"; status.className = "text-sm text-center text-red-500"; return; }
+
+      localStorage.setItem("adminPassword", newP);
+      logActivity("Parol o'zgartirildi", "Admin parolini yangiladi");
+      status.textContent = "✅ Parol muvaffaqiyatli o'zgartirildi!";
+      status.className = "text-sm text-center text-green-600";
+      document.getElementById('old-password').value = '';
+      document.getElementById('new-password').value = '';
+      document.getElementById('confirm-password').value = '';
+      toast("Parol yangilandi", "success");
+    }
+
+    /* ============================================
+       IMPORT / EXPORT
+    ============================================ */
+    function exportToExcel() {
+      const students = getStudents();
+      if (students.length === 0) { toast("Ma'lumotlar yo'q", "error"); return; }
+      let csv = "\uFEFF"; // BOM for Excel
+      csv += "Sana,ID,Ism Familiya,Tug'ilgan sana,Sinf,Telefon,Email,Manzil\n";
+      students.forEach(s => {
+        csv += `"${s.sana || ''}","${s.id || ''}","${s.ism || ''}","${s.tugilgan || ''}","${s.sinf || ''}","${s.tel || ''}","${s.email || ''}","${s.manzil || ''}"\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `34-idum_students_${new Date().toISOString().split('T')[0]}.csv`;
+      a.click();
+      logActivity("Eksport", "Excel (CSV) yuklab olindi");
+      toast("Excel yuklab olindi", "success");
+    }
+
+    function backupData() {
+      const backup = {
+        students: getStudents(),
+        news: getNews(),
+        teachers: getTeachers(),
+        activity: getActivity(),
+        password: getPassword(),
+        date: new Date().toISOString()
+      };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `34-idum_backup_${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      logActivity("Backup", "To'liq backup yuklab olindi");
+      toast("Backup yuklab olindi", "success");
+    }
+
+    function restoreData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!confirm("Backup tiklashni tasdiqlaysizmi? Joriy ma'lumotlar almashtiriladi!")) return;
+          if (data.students) saveStudents(data.students);
+          if (data.news) saveNews(data.news);
+          if (data.teachers) saveTeachers(data.teachers);
+          if (data.activity) saveActivity(data.activity);
+          if (data.password) localStorage.setItem("adminPassword", data.password);
+          logActivity("Restore", "Backup muvaffaqiyatli tiklandi");
+          toast("Backup tiklandi", "success");
+          loadAllAdminData();
+        } catch (err) {
+          toast("Fayl noto'g'ri formatda", "error");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    /* ============================================
+       REGISTRATION FORM (public)
+    ============================================ */
+    document.getElementById('register-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const student = {
+        sana: new Date().toLocaleDateString('uz-UZ'),
+        id: 'ID' + Math.random().toString(36).substr(2, 9).toUpperCase(),
+        ism: document.getElementById('ism').value,
+        tugilgan: document.getElementById('tugilgan').value,
+        sinf: document.getElementById('sinf').value,
+        tel: document.getElementById('tel').value,
+        email: document.getElementById('email').value || '-',
+        manzil: document.getElementById('manzil').value
+      };
+      const students = getStudents();
+      students.push(student);
+      saveStudents(students);
+      logActivity("Ro'yxatdan o'tish", `Yangi: ${student.ism} (${student.sinf}-sinf)`);
+
+      document.getElementById('student-id').textContent = student.id;
+      document.getElementById('register-success').classList.remove('hidden');
+      this.reset();
+      setTimeout(() => document.getElementById('register-success').classList.add('hidden'), 6000);
+    });
+
+    /* ============================================
+       GALLERY
+    ============================================ */
+    function openGallery(i) {
+      document.getElementById('gallery-image').src = galleryImages[i];
+      document.getElementById('gallery-modal').classList.add('active');
+    }
+    function closeGallery() { document.getElementById('gallery-modal').classList.remove('active'); }
+
+    /* ============================================
+       INIT
+    ============================================ */
+    window.addEventListener('load', () => {
+      // Seed demo news if empty
+      if (getNews().length === 0) {
+        saveNews([
+          { id: 'N1', title: '🏆 Respublika Olimpiadasi', text: "O'quvchilarimiz 3 oltin va 5 kumush medalni qo'lga kiritdi.", category: 'Olimpiada', date: new Date().toLocaleDateString('uz-UZ') },
+          { id: 'N2', title: '🔬 Yangi STEM Laboratoriyasi', text: "Maktabimizda zamonaviy STEM laboratoriyasi ochildi.", category: 'Yangilik', date: new Date().toLocaleDateString('uz-UZ') }
+        ]);
+      }
+      if (getTeachers().length === 0) {
+        saveTeachers([
+          { id: 'T1', name: 'Karimova Malika', subject: 'Matematika', position: 'Direktor', experience: 12 },
+          { id: 'T2', name: 'Rustamov Akmal', subject: 'Fizika', position: 'Ilmiy rahbar', experience: 10 }
+        ]);
+      }
+    });
+  </script>
+</body>
+
+</html>
